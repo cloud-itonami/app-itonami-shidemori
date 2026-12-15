@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-shidemori
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.shidemorimemorialcemetery.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-shidemori")
+  (:iri-base "https://itonami.cloud/ns/shidemori-memorial-cemetery#")
+
+  (class :shidemori-memorial-cemetery/CemeteryLandAttestation
+    (:extends [:kotoba/Resource])
+    (:implements [:shidemori-memorial-cemetery/DomainGovernedArtifact])
+    (:primary-key :shidemori-memorial-cemetery/entityId)
+    (:required [:shidemori-memorial-cemetery/entityId :shidemori-memorial-cemetery/parcelDesignation :shidemori-memorial-cemetery/dedicationDate :shidemori-memorial-cemetery/totalPlots :shidemori-memorial-cemetery/occupiedPlots :shidemori-memorial-cemetery/maintenanceCovenantActive :shidemori-memorial-cemetery/issuingAuthority])
+    (:invariant "occupiedPlots <= totalPlots && maintenanceCovenantActive == true")
+    (:meaning "Enforces that a CemeteryLandAttestation cannot have occupiedPlots exceeding totalPlots and that maintenanceCovenantActive must be true befor"))
+
+  (class :shidemori-memorial-cemetery/MemorialNftAttestation
+    (:extends [:kotoba/Resource])
+    (:implements [:shidemori-memorial-cemetery/DomainGovernedArtifact])
+    (:primary-key :shidemori-memorial-cemetery/entityId)
+    (:required [:shidemori-memorial-cemetery/entityId :shidemori-memorial-cemetery/mintPairId :shidemori-memorial-cemetery/deceasedNameRomaji :shidemori-memorial-cemetery/mintTimestamp :shidemori-memorial-cemetery/memorialTokenUri :shidemori-memorial-cemetery/crossDoctrinalEndorsed])
+    (:invariant "mintPairId != null && (crossDoctrinalEndorsed == false || mintTimestamp != null)")
+    (:meaning "Ensures that every MemorialNftAttestation is linked to exactly one musubi.funeral_ceremony mint pair and that mintTimestamp is set before an"))
+
+  (class :shidemori-memorial-cemetery/ExternalMortuaryEngagement
+    (:extends [:kotoba/Resource])
+    (:implements [:shidemori-memorial-cemetery/DomainGovernedArtifact])
+    (:primary-key :shidemori-memorial-cemetery/entityId)
+    (:required [:shidemori-memorial-cemetery/entityId :shidemori-memorial-cemetery/engagementReference :shidemori-memorial-cemetery/serviceScope :shidemori-memorial-cemetery/fundAllocationAmount :shidemori-memorial-cemetery/engagementStart :shidemori-memorial-cemetery/engagementEnd :shidemori-memorial-cemetery/publicFundDisbursementApproved])
+    (:invariant "fundAllocationAmount >= 0.0 && (publicFundDisbursementApproved == false || engagementStart <= engagementEnd)")
+    (:meaning "Guarantees that fundAllocationAmount is non-negative and that publicFundDisbursementApproved cannot be true unless engagementStart <= engage"))
+
+  (class :shidemori-memorial-cemetery/ChinkonRemembranceAttestation
+    (:extends [:kotoba/Resource])
+    (:implements [:shidemori-memorial-cemetery/DomainGovernedArtifact])
+    (:primary-key :shidemori-memorial-cemetery/entityId)
+    (:required [:shidemori-memorial-cemetery/entityId :shidemori-memorial-cemetery/ceremonyDate :shidemori-memorial-cemetery/officiatingActor :shidemori-memorial-cemetery/participantCount :shidemori-memorial-cemetery/griefSupportLinked :shidemori-memorial-cemetery/remembranceTextSummary])
+    (:invariant "(chainComplete == false || (inheritanceChainId != null && handoffSequence > 0))")
+    (:meaning "Requires that a SuccessionHandoffRecord with chainComplete == true must have a valid inheritanceChainId and that handoffSequence is strictly"))
+
+  (class :shidemori-memorial-cemetery/SilenShidemoriReview
+    (:extends [:kotoba/Resource])
+    (:implements [:shidemori-memorial-cemetery/DomainGovernedArtifact])
+    (:primary-key :shidemori-memorial-cemetery/entityId)
+    (:required [:shidemori-memorial-cemetery/entityId :shidemori-memorial-cemetery/reviewSubject :shidemori-memorial-cemetery/reviewStatus :shidemori-memorial-cemetery/reviewerActor :shidemori-memorial-cemetery/reviewTimestamp :shidemori-memorial-cemetery/doctrinalTraditionsCovered])
+    (:invariant "(reviewStatus != 'approved' || (reviewerActor != null && doctrinalTraditionsCovered >= 1))")
+    (:meaning "Ensures that a SilenShidemoriReview cannot have reviewStatus of approved unless reviewerActor is set and doctrinalTraditionsCovered >= 1."))
+
+  (class :shidemori-memorial-cemetery/SuccessionHandoffRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:shidemori-memorial-cemetery/DomainGovernedArtifact])
+    (:primary-key :shidemori-memorial-cemetery/entityId)
+    (:required [:shidemori-memorial-cemetery/entityId :shidemori-memorial-cemetery/handoffSequence :shidemori-memorial-cemetery/transferType :shidemori-memorial-cemetery/handoffTimestamp :shidemori-memorial-cemetery/chainComplete :shidemori-memorial-cemetery/inheritanceChainId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "Record of a chigiri.inheritanceChain succession handoff, documenting the transfer of cemetery rights, memorial stewardship, or plot ownership between parties."))
+
+  (relation :shidemori-memorial-cemetery/cemeteryContainsMemorial
+    (:from :shidemori-memorial-cemetery/CemeteryLandAttestation)
+    (:to :shidemori-memorial-cemetery/MemorialNftAttestation)
+    (:foreign-key :shidemori-memorial-cemetery/entityId))
+
+  (relation :shidemori-memorial-cemetery/memorialRequiresMortuaryEngagement
+    (:from :shidemori-memorial-cemetery/MemorialNftAttestation)
+    (:to :shidemori-memorial-cemetery/ExternalMortuaryEngagement)
+    (:foreign-key :shidemori-memorial-cemetery/entityId))
+
+  (relation :shidemori-memorial-cemetery/ceremonyProducesMemorial
+    (:from :shidemori-memorial-cemetery/ChinkonRemembranceAttestation)
+    (:to :shidemori-memorial-cemetery/MemorialNftAttestation)
+    (:foreign-key :shidemori-memorial-cemetery/entityId))
+
+  (relation :shidemori-memorial-cemetery/reviewCoversPublication
+    (:from :shidemori-memorial-cemetery/SilenShidemoriReview)
+    (:to :shidemori-memorial-cemetery/ChinkonRemembranceAttestation)
+    (:foreign-key :shidemori-memorial-cemetery/entityId))
+
+  (relation :shidemori-memorial-cemetery/handoffTransfersCemeteryRights
+    (:from :shidemori-memorial-cemetery/SuccessionHandoffRecord)
+    (:to :shidemori-memorial-cemetery/CemeteryLandAttestation)
+    (:foreign-key :shidemori-memorial-cemetery/entityId))
+
+  (action :shidemori-memorial-cemetery/attest-cemetery-land
+    (:target :shidemori-memorial-cemetery/CemeteryLandAttestation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create or update a cemetery land attestation record, verifying parcel boundaries and activating the perpetual maintenance covenant."))
+
+  (action :shidemori-memorial-cemetery/mint-memorial-nft
+    (:target :shidemori-memorial-cemetery/MemorialNftAttestation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiate the musubi.funeral_ceremony tight mint pair to create a memorial NFT attestation for a deceased individual."))
+
+  (action :shidemori-memorial-cemetery/approve-mortuary-engagement
+    (:target :shidemori-memorial-cemetery/ExternalMortuaryEngagement)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Approve a Public Fund disbursement for an external mortuary engagement under the toritate framework."))
+
+  (action :shidemori-memorial-cemetery/record-chinkon-ceremony
+    (:target :shidemori-memorial-cemetery/ChinkonRemembranceAttestation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Log a chinkon remembrance ceremony with participant details and optionally activate kokoro.grief_support continuity."))
+
+  (action :shidemori-memorial-cemetery/initiate-shidemori-review
+    (:target :shidemori-memorial-cemetery/SilenShidemoriReview)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Open a cross-doctrinal review for a memorial publication or grief literature before kataribe publication."))
+
+  (action :shidemori-memorial-cemetery/execute-succession-handoff
+    (:target :shidemori-memorial-cemetery/SuccessionHandoffRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record a chigiri.inheritanceChain succession handoff transferring cemetery rights or memorial stewardship."))
+
+)
