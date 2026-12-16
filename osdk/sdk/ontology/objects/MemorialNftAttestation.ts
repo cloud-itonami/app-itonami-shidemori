@@ -1,8 +1,6 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CemeteryLandAttestation } from './CemeteryLandAttestation.js';
-import type { ExternalMortuaryEngagement } from './ExternalMortuaryEngagement.js';
 import type { ChinkonRemembranceAttestation } from './ChinkonRemembranceAttestation.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -19,26 +17,38 @@ import type {
 
 export namespace MemorialNftAttestation {
   export type PropertyKeys =
+    | 'associatedCeremonyId'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'crossDoctrinalEndorsed'
-    | 'deceasedNameRomaji'
+    | 'crossActorPairStatus'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'memorialTokenUri'
-    | 'mintPairId'
     | 'mintTimestamp'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'tokenIdentifier'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly cemeteryTract: $SingleLinkAccessor<CemeteryLandAttestation>;
-    readonly ceremonyRecord: $SingleLinkAccessor<ChinkonRemembranceAttestation>;
-    readonly engagements: ExternalMortuaryEngagement.ObjectSet;
+    readonly originatingCeremony: $SingleLinkAccessor<ChinkonRemembranceAttestation>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'AssociatedCeremonyId'
+     */
+    readonly associatedCeremonyId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -48,15 +58,9 @@ export namespace MemorialNftAttestation {
     /**
      *   property status: active
      *
-     *   display name: 'CrossDoctrinalEndorsed'
+     *   display name: 'CrossActorPairStatus'
      */
-    readonly crossDoctrinalEndorsed: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DeceasedNameRomaji'
-     */
-    readonly deceasedNameRomaji: $PropType['string'] | undefined;
+    readonly crossActorPairStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -84,21 +88,27 @@ export namespace MemorialNftAttestation {
     /**
      *   property status: active
      *
-     *   display name: 'MemorialTokenUri'
-     */
-    readonly memorialTokenUri: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'MintPairId'
-     */
-    readonly mintPairId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'MintTimestamp'
      */
     readonly mintTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TokenIdentifier'
+     */
+    readonly tokenIdentifier: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -141,7 +151,7 @@ export interface MemorialNftAttestation extends $ObjectTypeDefinition {
     strictProps: MemorialNftAttestation.StrictProps;
     requiredProps: 'entityId';
     apiName: 'MemorialNftAttestation';
-    description: 'On-chain memorial NFT record minted through the musubi.funeral_ceremony tight pair, linking a deceased individual to a permanent digital memorial.';
+    description: 'On-chain memorial NFT mint record paired with musubi.funeral_ceremony under the TIGHT memorial NFT mint pair protocol.';
     displayName: 'Memorial NFT Attestation';
     icon: {
       type: 'blueprint';
@@ -150,20 +160,30 @@ export interface MemorialNftAttestation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      cemeteryTract: $ObjectMetadata.Link<CemeteryLandAttestation, false>;
-      ceremonyRecord: $ObjectMetadata.Link<ChinkonRemembranceAttestation, false>;
-      engagements: $ObjectMetadata.Link<ExternalMortuaryEngagement, true>;
+      originatingCeremony: $ObjectMetadata.Link<ChinkonRemembranceAttestation, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'AssociatedCeremonyId'
+       */
+      associatedCeremonyId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -173,15 +193,9 @@ export interface MemorialNftAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CrossDoctrinalEndorsed'
+       *   display name: 'CrossActorPairStatus'
        */
-      crossDoctrinalEndorsed: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DeceasedNameRomaji'
-       */
-      deceasedNameRomaji: $PropertyDef<'string', 'nullable', 'single'>;
+      crossActorPairStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,21 +223,27 @@ export interface MemorialNftAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MemorialTokenUri'
-       */
-      memorialTokenUri: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'MintPairId'
-       */
-      mintPairId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'MintTimestamp'
        */
       mintTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TokenIdentifier'
+       */
+      tokenIdentifier: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

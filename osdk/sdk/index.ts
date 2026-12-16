@@ -2,7 +2,7 @@ export {
   approveMortuaryEngagement,
   attestCemeteryLand,
   executeSuccessionHandoff,
-  initiateShidemoriReview,
+  initiateSilenReview,
   mintMemorialNft,
   recordChinkonCeremony,
 } from './ontology/actions.js';
@@ -15,7 +15,9 @@ export {
   CemeteryLandAttestation,
   ChinkonRemembranceAttestation,
   ExternalMortuaryEngagement,
+  RepositoryAnchor,
   MemorialNftAttestation,
+  SekaiShushuDomain,
   SilenShidemoriReview,
   SuccessionHandoffRecord,
 } from './ontology/objects.js';

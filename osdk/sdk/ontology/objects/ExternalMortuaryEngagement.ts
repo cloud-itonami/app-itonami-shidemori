@@ -1,7 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MemorialNftAttestation } from './MemorialNftAttestation.js';
+import type { CemeteryLandAttestation } from './CemeteryLandAttestation.js';
+import type { SilenShidemoriReview } from './SilenShidemoriReview.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,25 +18,41 @@ import type {
 
 export namespace ExternalMortuaryEngagement {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'ceremonyType'
     | 'createdAt'
     | 'egressPermitted'
-    | 'engagementEnd'
     | 'engagementReference'
-    | 'engagementStart'
+    | 'engagementStartTimestamp'
     | 'entityId'
+    | 'estimatedCostYen'
     | 'executionMode'
-    | 'fundAllocationAmount'
+    | 'fundAllocationRatio'
     | 'governanceStatus'
-    | 'publicFundDisbursementApproved'
-    | 'serviceScope'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'serviceProviderName'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly memorialRecord: $SingleLinkAccessor<MemorialNftAttestation>;
+    readonly reviewingRecord: $SingleLinkAccessor<SilenShidemoriReview>;
+    readonly supportingLandAttestation: $SingleLinkAccessor<CemeteryLandAttestation>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CeremonyType'
+     */
+    readonly ceremonyType: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -51,21 +68,15 @@ export namespace ExternalMortuaryEngagement {
     /**
      *   property status: active
      *
-     *   display name: 'EngagementEnd'
-     */
-    readonly engagementEnd: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EngagementReference'
      */
     readonly engagementReference: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'EngagementStart'
+     *   display name: 'EngagementStartTimestamp'
      */
-    readonly engagementStart: $PropType['timestamp'] | undefined;
+    readonly engagementStartTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -75,15 +86,21 @@ export namespace ExternalMortuaryEngagement {
     /**
      *   property status: active
      *
+     *   display name: 'EstimatedCostYen'
+     */
+    readonly estimatedCostYen: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'FundAllocationAmount'
+     *   display name: 'FundAllocationRatio'
      */
-    readonly fundAllocationAmount: $PropType['double'] | undefined;
+    readonly fundAllocationRatio: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -93,15 +110,21 @@ export namespace ExternalMortuaryEngagement {
     /**
      *   property status: active
      *
-     *   display name: 'PublicFundDisbursementApproved'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly publicFundDisbursementApproved: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ServiceScope'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly serviceScope: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ServiceProviderName'
+     */
+    readonly serviceProviderName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +167,7 @@ export interface ExternalMortuaryEngagement extends $ObjectTypeDefinition {
     strictProps: ExternalMortuaryEngagement.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ExternalMortuaryEngagement';
-    description: 'Contractual engagement record for mortuary services provided by external parties under the toritate cemetery maintenance and Public Fund framework.';
+    description: "Public-fund mortuary engagement record linking an external mortuary service provider to a deceased's burial or cremation plan under toritate coordination.";
     displayName: 'External Mortuary Engagement';
     icon: {
       type: 'blueprint';
@@ -153,18 +176,31 @@ export interface ExternalMortuaryEngagement extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      memorialRecord: $ObjectMetadata.Link<MemorialNftAttestation, false>;
+      reviewingRecord: $ObjectMetadata.Link<SilenShidemoriReview, false>;
+      supportingLandAttestation: $ObjectMetadata.Link<CemeteryLandAttestation, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CeremonyType'
+       */
+      ceremonyType: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -180,21 +216,15 @@ export interface ExternalMortuaryEngagement extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EngagementEnd'
-       */
-      engagementEnd: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EngagementReference'
        */
       engagementReference: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EngagementStart'
+       *   display name: 'EngagementStartTimestamp'
        */
-      engagementStart: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      engagementStartTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,15 +234,21 @@ export interface ExternalMortuaryEngagement extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EstimatedCostYen'
+       */
+      estimatedCostYen: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'FundAllocationAmount'
+       *   display name: 'FundAllocationRatio'
        */
-      fundAllocationAmount: $PropertyDef<'double', 'nullable', 'single'>;
+      fundAllocationRatio: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -222,15 +258,21 @@ export interface ExternalMortuaryEngagement extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PublicFundDisbursementApproved'
+       *   display name: 'OntologyVerificationState'
        */
-      publicFundDisbursementApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ServiceScope'
+       *   display name: 'RepositoryAnchorId'
        */
-      serviceScope: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ServiceProviderName'
+       */
+      serviceProviderName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

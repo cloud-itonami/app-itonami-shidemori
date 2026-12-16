@@ -1,10 +1,10 @@
 {
   "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-shidemori-v1",
   "ontologyApiName": "cloudItonamiAppItonamiShidemori",
-  "ontologySha256": "3dc52b9fd14b327467abac8089fbd2f84a3b7394fd7d71456d08ad6d5f7144a7",
-  "ontologyMetadataSha256": "af9052a5504eb2a140ff7d6f351e05215fc501b6ee9a6818d9c233a964b58861",
-  "sdkTreeSha256": "7a250361765d4dc22ec141e56a7b1c0c3b2e147e6080904299fa88ed126ded99",
-  "fileCount": 20,
+  "ontologySha256": "2b1db08d84e940bd5a97f0aea647c4c158aad133cb7aad0bb78e0538a1fbe494",
+  "ontologyMetadataSha256": "2e3b87be04b0c5e8e0b6fd09d0ae82285b7da8803d2eaa3e43482460666f342e",
+  "sdkTreeSha256": "8eda79b227e8d02e7902efb6cf6aea513dd793ef86aa8c501e54831f4d1e27b3",
+  "fileCount": 22,
   "files": [
     {
       "path": "sdk/OntologyMetadata.ts",
@@ -12,35 +12,35 @@
     },
     {
       "path": "sdk/index.ts",
-      "sha256": "5312ffb75e4376a7a4e8bff2c6113b60ddc798fb0ebd11c7b4f7d614af99cd55"
+      "sha256": "ffd45398f90880631c3ab3f10ac8d64ef724a9f08d7be9c8cd1f2a153f573a72"
     },
     {
       "path": "sdk/ontology/actions.ts",
-      "sha256": "41fbb998d28bb7db41a468f2d7ded3b3ac0a63b9d49d260dc2d855c077e9314e"
+      "sha256": "8e6ae9ba1a400f815e7145742e2d2c4827c5e8fee847f4852f7ddd5923512283"
     },
     {
       "path": "sdk/ontology/actions/approveMortuaryEngagement.ts",
-      "sha256": "b79b0c20e16649a939aef213ec9da8160bc2a697425d0c6f9a14f8c95e67a9ac"
+      "sha256": "a8a961b2e4f22aaac1b9e7fd4f9bd0ec616c37458247c6e861701184dd5855f2"
     },
     {
       "path": "sdk/ontology/actions/attestCemeteryLand.ts",
-      "sha256": "76f38e2dec6991377e32ad2e32c185e3a34bad066234b5a4b9a12eb184666ca5"
+      "sha256": "a7ffe96b184e504d63749906ca6caf15ba55a64553636311f00b1d6e40186465"
     },
     {
       "path": "sdk/ontology/actions/executeSuccessionHandoff.ts",
-      "sha256": "96319e372a38c7545d29b24b0bf7ad0dc348e5ef4fb60d31d88e030e77e5240f"
+      "sha256": "937248ad41fd48c7b412fcdce4896a66c88f10d2631aeac710a944335e24cd50"
     },
     {
-      "path": "sdk/ontology/actions/initiateShidemoriReview.ts",
-      "sha256": "657709200da70b31b7d7a3d228d2d0821ccd13cca7867e299ea4393f861c1af9"
+      "path": "sdk/ontology/actions/initiateSilenReview.ts",
+      "sha256": "c3bc675b0091d7328a252768e8c685cd4513f05e324c0ce0117c3e535bdacc6f"
     },
     {
       "path": "sdk/ontology/actions/mintMemorialNft.ts",
-      "sha256": "a409391b7a88ba9e3369efd05e1a4dd74f9468796fe06343355641a7ba34b62a"
+      "sha256": "954bb833a598efeb0a4e9fac2e8110a80b076ea61b906a4752387c0c2adeb0e2"
     },
     {
       "path": "sdk/ontology/actions/recordChinkonCeremony.ts",
-      "sha256": "b756b91e8769a59256e2c40f5ca6d3dd42baf56227a4ea280ea4e0a417bc1de7"
+      "sha256": "e4e33ea78fae5eb83eea64ea981545262d226b21fccdc63f46b0a32574bdde88"
     },
     {
       "path": "sdk/ontology/agents.ts",
@@ -52,35 +52,43 @@
     },
     {
       "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
-      "sha256": "3acc0008f82cfbcb9c819a3fc805055d84d84b6d619e1cf66ecc7b1c4cdfb872"
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
     },
     {
       "path": "sdk/ontology/objects.ts",
-      "sha256": "8fc8f5bfb2ee4d21af4bd3ec3319e11acef9eb7e2db264feff7065c672397352"
+      "sha256": "5ecb1984ac130fefc42c5ac4195fe1c6118703b470e8253ae32b643029f58e93"
     },
     {
       "path": "sdk/ontology/objects/CemeteryLandAttestation.ts",
-      "sha256": "9602955af2723cf75fdacd64e4e12f2c5fcd8eec12ececcc5645cfe4736784b1"
+      "sha256": "c789cee8199c8cb44c4bb799e16badd70b7afc4e47237dd8bbdc279322a3c6c4"
     },
     {
       "path": "sdk/ontology/objects/ChinkonRemembranceAttestation.ts",
-      "sha256": "64cd66ecad26db880d78a7c374ce320552db54ffdcc4a3ad97cef5c0ab2b5cf4"
+      "sha256": "24f2bc403b2e54e361a13ad78fe0fe00c3c84bb705b5866329c3485f2ab69e91"
     },
     {
       "path": "sdk/ontology/objects/ExternalMortuaryEngagement.ts",
-      "sha256": "5548410e444cd379d598f6663b61bddda79a498c7e9f67fd7d7b7ea7f95d074b"
+      "sha256": "54c8e0f4ed8af3006ae9fc87e75efacf59d8caaff0c843242ba2b903dbcb7177"
     },
     {
       "path": "sdk/ontology/objects/MemorialNftAttestation.ts",
-      "sha256": "9fdc8727ef913ae63bb5707ce3341059241e14dd85fbdd7f8cfd5d1206591b6e"
+      "sha256": "c4fe65c0a7d2ad792b5dc1b63d83881f0e7e3f1a1eed259cd9c6cc8cd618c5e9"
+    },
+    {
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "5dba1d4134bea6df3720a52190748998feec1909252cdcdba3c899526257b88f"
+    },
+    {
+      "path": "sdk/ontology/objects/SekaiShushuDomain.ts",
+      "sha256": "ab3657bdad40f3fd5dfa38480f804e8b1c481a222617a402cae308ce005670ff"
     },
     {
       "path": "sdk/ontology/objects/SilenShidemoriReview.ts",
-      "sha256": "d14c33f5ae77574bdb5e4d2570d7992f7040346767bc946646ee6a268ee8f28e"
+      "sha256": "3dc284405ba8ecb0d4e8b562cbc42888c161f271a6e82cd4d2d963511c7dda4b"
     },
     {
       "path": "sdk/ontology/objects/SuccessionHandoffRecord.ts",
-      "sha256": "0ca79fa66f5fbb8787599706246ccbf7ca9db871e307fb8ee478d2618c437f4e"
+      "sha256": "1a1e2bdd5e801316c746c6a4fea78bac5d3f3c2b161b335c82ccf986b02c20ca"
     },
     {
       "path": "sdk/ontology/queries.ts",

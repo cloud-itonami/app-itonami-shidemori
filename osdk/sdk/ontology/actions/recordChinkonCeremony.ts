@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace recordChinkonCeremony {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     ceremonyDate: {
       displayName: 'CeremonyDate';
       multiplicity: false;
@@ -22,6 +28,12 @@ export namespace recordChinkonCeremony {
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    deceasedNameRomaji: {
+      displayName: 'DeceasedNameRomaji';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -47,26 +59,32 @@ export namespace recordChinkonCeremony {
       nullable: false;
       type: 'string';
     };
-    griefSupportLinked: {
-      displayName: 'GriefSupportLinked';
+    griefSupportActorRef: {
+      displayName: 'GriefSupportActorRef';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    memorialPublicationFlag: {
+      displayName: 'MemorialPublicationFlag';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    officiatingActor: {
-      displayName: 'OfficiatingActor';
+    officiatingPriestName: {
+      displayName: 'OfficiatingPriestName';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    participantCount: {
-      displayName: 'ParticipantCount';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
-      type: 'integer';
+      nullable: true;
+      type: 'string';
     };
-    remembranceTextSummary: {
-      displayName: 'RemembranceTextSummary';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -86,12 +104,16 @@ export namespace recordChinkonCeremony {
   };
 
   /**
-   * Log a chinkon remembrance ceremony with participant details and optionally activate kokoro.grief_support continuity.
+   * Record a chinkon (鎮魂) ceremony attestation, coordinating with musubi.funeral_ceremony and kokoro.grief_support cross-actor references.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly ceremonyDate: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly deceasedNameRomaji: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -101,13 +123,15 @@ export namespace recordChinkonCeremony {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly griefSupportLinked?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly griefSupportActorRef?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly officiatingActor: ActionParam.PrimitiveType<'string'>;
+    readonly memorialPublicationFlag?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly participantCount: ActionParam.PrimitiveType<'integer'>;
+    readonly officiatingPriestName: ActionParam.PrimitiveType<'string'>;
 
-    readonly remembranceTextSummary?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace recordChinkonCeremony {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Log a chinkon remembrance ceremony with participant details and optionally activate kokoro.grief_support continuity.
+     * Record a chinkon (鎮魂) ceremony attestation, coordinating with musubi.funeral_ceremony and kokoro.grief_support cross-actor references.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: recordChinkonCeremony.Params,
@@ -132,29 +156,32 @@ export namespace recordChinkonCeremony {
 }
 
 /**
- * Log a chinkon remembrance ceremony with participant details and optionally activate kokoro.grief_support continuity.
+ * Record a chinkon (鎮魂) ceremony attestation, coordinating with musubi.funeral_ceremony and kokoro.grief_support cross-actor references.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} ceremonyDate
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} deceasedNameRomaji
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [griefSupportLinked]
- * @param {ActionParam.PrimitiveType<"string">} officiatingActor
- * @param {ActionParam.PrimitiveType<"integer">} participantCount
- * @param {ActionParam.PrimitiveType<"string">} [remembranceTextSummary]
+ * @param {ActionParam.PrimitiveType<"string">} [griefSupportActorRef]
+ * @param {ActionParam.PrimitiveType<"boolean">} [memorialPublicationFlag]
+ * @param {ActionParam.PrimitiveType<"string">} officiatingPriestName
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface recordChinkonCeremony extends ActionDefinition<recordChinkonCeremony.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'recordChinkonCeremony';
-    description: 'Log a chinkon remembrance ceremony with participant details and optionally activate kokoro.grief_support continuity.';
+    description: 'Record a chinkon (鎮魂) ceremony attestation, coordinating with musubi.funeral_ceremony and kokoro.grief_support cross-actor references.';
     displayName: 'Record Chinkon Ceremony';
     modifiedEntities: {
       ChinkonRemembranceAttestation: {

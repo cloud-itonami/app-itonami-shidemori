@@ -2,7 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { MemorialNftAttestation } from './MemorialNftAttestation.js';
-import type { SilenShidemoriReview } from './SilenShidemoriReview.js';
+import type { SuccessionHandoffRecord } from './SuccessionHandoffRecord.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,25 +18,34 @@ import type {
 
 export namespace ChinkonRemembranceAttestation {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'ceremonyDate'
     | 'createdAt'
+    | 'deceasedNameRomaji'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'griefSupportLinked'
-    | 'officiatingActor'
-    | 'participantCount'
-    | 'remembranceTextSummary'
+    | 'griefSupportActorRef'
+    | 'memorialPublicationFlag'
+    | 'officiatingPriestName'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly memorials: MemorialNftAttestation.ObjectSet;
-    readonly reviewRecord: $SingleLinkAccessor<SilenShidemoriReview>;
+    readonly originatingHandoff: $SingleLinkAccessor<SuccessionHandoffRecord>;
+    readonly producedMemorialNfts: MemorialNftAttestation.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -49,6 +58,12 @@ export namespace ChinkonRemembranceAttestation {
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DeceasedNameRomaji'
+     */
+    readonly deceasedNameRomaji: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -76,27 +91,33 @@ export namespace ChinkonRemembranceAttestation {
     /**
      *   property status: active
      *
-     *   display name: 'GriefSupportLinked'
+     *   display name: 'GriefSupportActorRef'
      */
-    readonly griefSupportLinked: $PropType['boolean'] | undefined;
+    readonly griefSupportActorRef: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OfficiatingActor'
+     *   display name: 'MemorialPublicationFlag'
      */
-    readonly officiatingActor: $PropType['string'] | undefined;
+    readonly memorialPublicationFlag: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ParticipantCount'
+     *   display name: 'OfficiatingPriestName'
      */
-    readonly participantCount: $PropType['integer'] | undefined;
+    readonly officiatingPriestName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RemembranceTextSummary'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly remembranceTextSummary: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -142,7 +163,7 @@ export interface ChinkonRemembranceAttestation extends $ObjectTypeDefinition {
     strictProps: ChinkonRemembranceAttestation.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ChinkonRemembranceAttestation';
-    description: 'Record of a chinkon (鎮魂) remembrance ceremony attestation, documenting the spiritual transition rite and its associated memorial activities.';
+    description: 'Record of a chinkon (鎮魂) ceremony attesting to the spiritual transition and remembrance of the deceased, coordinated with musubi.funeral_ceremony.';
     displayName: 'Chinkon Remembrance Attestation';
     icon: {
       type: 'blueprint';
@@ -151,19 +172,25 @@ export interface ChinkonRemembranceAttestation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      memorials: $ObjectMetadata.Link<MemorialNftAttestation, true>;
-      reviewRecord: $ObjectMetadata.Link<SilenShidemoriReview, false>;
+      originatingHandoff: $ObjectMetadata.Link<SuccessionHandoffRecord, false>;
+      producedMemorialNfts: $ObjectMetadata.Link<MemorialNftAttestation, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -176,6 +203,12 @@ export interface ChinkonRemembranceAttestation extends $ObjectTypeDefinition {
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DeceasedNameRomaji'
+       */
+      deceasedNameRomaji: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,27 +236,33 @@ export interface ChinkonRemembranceAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GriefSupportLinked'
+       *   display name: 'GriefSupportActorRef'
        */
-      griefSupportLinked: $PropertyDef<'boolean', 'nullable', 'single'>;
+      griefSupportActorRef: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OfficiatingActor'
+       *   display name: 'MemorialPublicationFlag'
        */
-      officiatingActor: $PropertyDef<'string', 'nullable', 'single'>;
+      memorialPublicationFlag: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ParticipantCount'
+       *   display name: 'OfficiatingPriestName'
        */
-      participantCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      officiatingPriestName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RemembranceTextSummary'
+       *   display name: 'OntologyVerificationState'
        */
-      remembranceTextSummary: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

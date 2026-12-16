@@ -1,8 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MemorialNftAttestation } from './MemorialNftAttestation.js';
-import type { SuccessionHandoffRecord } from './SuccessionHandoffRecord.js';
+import type { ExternalMortuaryEngagement } from './ExternalMortuaryEngagement.js';
+import type { SilenShidemoriReview } from './SilenShidemoriReview.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,38 +20,54 @@ import type {
 
 export namespace CemeteryLandAttestation {
   export type PropertyKeys =
+    | 'attestationTimestamp'
+    | 'attestingAuthority'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'dedicationDate'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'issuingAuthority'
-    | 'maintenanceCovenantActive'
-    | 'occupiedPlots'
-    | 'parcelDesignation'
-    | 'totalPlots'
+    | 'landAreaSquareMeters'
+    | 'ontologyVerificationState'
+    | 'plotIdentifier'
+    | 'repositoryAnchorId'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'waqfDesignation';
 
   export interface Links {
-    readonly handoffRecord: $SingleLinkAccessor<SuccessionHandoffRecord>;
-    readonly memorialRecords: MemorialNftAttestation.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly reviewingRecord: $SingleLinkAccessor<SilenShidemoriReview>;
+    readonly supportedEngagements: ExternalMortuaryEngagement.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CreatedAt'
+     *   display name: 'AttestationTimestamp'
      */
-    readonly createdAt: $PropType['timestamp'] | undefined;
+    readonly attestationTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DedicationDate'
+     *   display name: 'AttestingAuthority'
      */
-    readonly dedicationDate: $PropType['timestamp'] | undefined;
+    readonly attestingAuthority: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CreatedAt'
+     */
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -77,33 +95,27 @@ export namespace CemeteryLandAttestation {
     /**
      *   property status: active
      *
-     *   display name: 'IssuingAuthority'
+     *   display name: 'LandAreaSquareMeters'
      */
-    readonly issuingAuthority: $PropType['string'] | undefined;
+    readonly landAreaSquareMeters: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MaintenanceCovenantActive'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly maintenanceCovenantActive: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OccupiedPlots'
+     *   display name: 'PlotIdentifier'
      */
-    readonly occupiedPlots: $PropType['integer'] | undefined;
+    readonly plotIdentifier: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ParcelDesignation'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly parcelDesignation: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'TotalPlots'
-     */
-    readonly totalPlots: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -116,6 +128,12 @@ export namespace CemeteryLandAttestation {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'WaqfDesignation'
+     */
+    readonly waqfDesignation: $PropType['boolean'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -146,7 +164,7 @@ export interface CemeteryLandAttestation extends $ObjectTypeDefinition {
     strictProps: CemeteryLandAttestation.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CemeteryLandAttestation';
-    description: 'Waqf-equivalent cemetery land record attesting to the dedication, boundaries, and perpetual maintenance covenant of a burial ground under the shidemori substrate.';
+    description: 'Waqf-equivalent cemetery land attestation record binding a physical plot to the shidemori substrate under ISIC Rev.5 9630 classification.';
     displayName: 'Cemetery Land Attestation';
     icon: {
       type: 'blueprint';
@@ -155,14 +173,16 @@ export interface CemeteryLandAttestation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      handoffRecord: $ObjectMetadata.Link<SuccessionHandoffRecord, false>;
-      memorialRecords: $ObjectMetadata.Link<MemorialNftAttestation, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      reviewingRecord: $ObjectMetadata.Link<SilenShidemoriReview, false>;
+      supportedEngagements: $ObjectMetadata.Link<ExternalMortuaryEngagement, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -171,15 +191,27 @@ export interface CemeteryLandAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CreatedAt'
+       *   display name: 'AttestationTimestamp'
        */
-      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      attestationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DedicationDate'
+       *   display name: 'AttestingAuthority'
        */
-      dedicationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      attestingAuthority: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CreatedAt'
+       */
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,33 +239,27 @@ export interface CemeteryLandAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IssuingAuthority'
+       *   display name: 'LandAreaSquareMeters'
        */
-      issuingAuthority: $PropertyDef<'string', 'nullable', 'single'>;
+      landAreaSquareMeters: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MaintenanceCovenantActive'
+       *   display name: 'OntologyVerificationState'
        */
-      maintenanceCovenantActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OccupiedPlots'
+       *   display name: 'PlotIdentifier'
        */
-      occupiedPlots: $PropertyDef<'integer', 'nullable', 'single'>;
+      plotIdentifier: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ParcelDesignation'
+       *   display name: 'RepositoryAnchorId'
        */
-      parcelDesignation: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'TotalPlots'
-       */
-      totalPlots: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,6 +272,12 @@ export interface CemeteryLandAttestation extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'WaqfDesignation'
+       */
+      waqfDesignation: $PropertyDef<'boolean', 'nullable', 'single'>;
     };
     rid: 'ri.CemeteryLandAttestation';
     status: 'ACTIVE';

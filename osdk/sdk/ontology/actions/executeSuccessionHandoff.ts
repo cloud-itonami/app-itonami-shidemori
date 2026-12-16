@@ -11,17 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace executeSuccessionHandoff {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    chainComplete: {
-      displayName: 'ChainComplete';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    crossActorPairStatus: {
+      displayName: 'CrossActorPairStatus';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -47,26 +53,38 @@ export namespace executeSuccessionHandoff {
       nullable: false;
       type: 'string';
     };
-    handoffSequence: {
-      displayName: 'HandoffSequence';
+    handoffReference: {
+      displayName: 'HandoffReference';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'string';
     };
     handoffTimestamp: {
       displayName: 'HandoffTimestamp';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'timestamp';
     };
-    inheritanceChainId: {
-      displayName: 'InheritanceChainId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    transferType: {
-      displayName: 'TransferType';
+    predecessorNameRomaji: {
+      displayName: 'PredecessorNameRomaji';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    successorNameRomaji: {
+      displayName: 'SuccessorNameRomaji';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -86,12 +104,14 @@ export namespace executeSuccessionHandoff {
   };
 
   /**
-   * Record a chigiri.inheritanceChain succession handoff transferring cemetery rights or memorial stewardship.
+   * Execute an inheritance chain succession handoff coordinated with chigiri.inheritanceChain under the TIGHT succession handoff pair protocol.
    */
   export interface Params {
-    readonly chainComplete?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly crossActorPairStatus?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -101,13 +121,17 @@ export namespace executeSuccessionHandoff {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly handoffSequence: ActionParam.PrimitiveType<'integer'>;
+    readonly handoffReference: ActionParam.PrimitiveType<'string'>;
 
-    readonly handoffTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+    readonly handoffTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly inheritanceChainId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly transferType: ActionParam.PrimitiveType<'string'>;
+    readonly predecessorNameRomaji: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly successorNameRomaji: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace executeSuccessionHandoff {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Record a chigiri.inheritanceChain succession handoff transferring cemetery rights or memorial stewardship.
+     * Execute an inheritance chain succession handoff coordinated with chigiri.inheritanceChain under the TIGHT succession handoff pair protocol.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: executeSuccessionHandoff.Params,
@@ -132,29 +156,32 @@ export namespace executeSuccessionHandoff {
 }
 
 /**
- * Record a chigiri.inheritanceChain succession handoff transferring cemetery rights or memorial stewardship.
+ * Execute an inheritance chain succession handoff coordinated with chigiri.inheritanceChain under the TIGHT succession handoff pair protocol.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"boolean">} [chainComplete]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} [crossActorPairStatus]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"integer">} handoffSequence
- * @param {ActionParam.PrimitiveType<"timestamp">} handoffTimestamp
- * @param {ActionParam.PrimitiveType<"string">} [inheritanceChainId]
- * @param {ActionParam.PrimitiveType<"string">} transferType
+ * @param {ActionParam.PrimitiveType<"string">} handoffReference
+ * @param {ActionParam.PrimitiveType<"timestamp">} [handoffTimestamp]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} predecessorNameRomaji
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} successorNameRomaji
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface executeSuccessionHandoff extends ActionDefinition<executeSuccessionHandoff.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'executeSuccessionHandoff';
-    description: 'Record a chigiri.inheritanceChain succession handoff transferring cemetery rights or memorial stewardship.';
+    description: 'Execute an inheritance chain succession handoff coordinated with chigiri.inheritanceChain under the TIGHT succession handoff pair protocol.';
     displayName: 'Execute Succession Handoff';
     modifiedEntities: {
       SuccessionHandoffRecord: {

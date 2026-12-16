@@ -1,0 +1,36 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-shidemori
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.shidemorimemorialcemetery.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-shidemori")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 4)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 8274)
+    (:md/sha256 "64d4b42a7d785d8fba1346b20a181f5cd9958eebc82160da51cab242f4aae057"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "MATURITY.md")
+    (:md/role :doc)
+    (:md/bytes 1554)
+    (:md/sha256 "3fa0a08f3abf5f5c6b3ecc17f099ac6bd85fcae9bffdcbb3577d54783ca0a6a9"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 7060)
+    (:md/sha256 "cdc0a69b99e13bea5ccfbee8773cd23d1f628739846090ad8be268eced4e9a4c"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "registry/VERIFICATION.md")
+    (:md/role :doc)
+    (:md/bytes 7917)
+    (:md/sha256 "6b02968dc73398e19906437b3d00560682ce25a8c1804e0f7d4f45956d550083"))
+
+)

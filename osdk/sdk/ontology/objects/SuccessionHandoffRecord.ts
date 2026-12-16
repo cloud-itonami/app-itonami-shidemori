@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CemeteryLandAttestation } from './CemeteryLandAttestation.js';
+import type { ChinkonRemembranceAttestation } from './ChinkonRemembranceAttestation.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,36 +17,45 @@ import type {
 
 export namespace SuccessionHandoffRecord {
   export type PropertyKeys =
-    | 'chainComplete'
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'crossActorPairStatus'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'handoffSequence'
+    | 'handoffReference'
     | 'handoffTimestamp'
-    | 'inheritanceChainId'
-    | 'transferType'
+    | 'ontologyVerificationState'
+    | 'predecessorNameRomaji'
+    | 'repositoryAnchorId'
+    | 'successorNameRomaji'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly landRecords: CemeteryLandAttestation.ObjectSet;
+    readonly referencedCeremonies: ChinkonRemembranceAttestation.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ChainComplete'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly chainComplete: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrossActorPairStatus'
+     */
+    readonly crossActorPairStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -74,9 +83,9 @@ export namespace SuccessionHandoffRecord {
     /**
      *   property status: active
      *
-     *   display name: 'HandoffSequence'
+     *   display name: 'HandoffReference'
      */
-    readonly handoffSequence: $PropType['integer'] | undefined;
+    readonly handoffReference: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -86,15 +95,27 @@ export namespace SuccessionHandoffRecord {
     /**
      *   property status: active
      *
-     *   display name: 'InheritanceChainId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly inheritanceChainId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TransferType'
+     *   display name: 'PredecessorNameRomaji'
      */
-    readonly transferType: $PropType['string'] | undefined;
+    readonly predecessorNameRomaji: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SuccessorNameRomaji'
+     */
+    readonly successorNameRomaji: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface SuccessionHandoffRecord extends $ObjectTypeDefinition {
     strictProps: SuccessionHandoffRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SuccessionHandoffRecord';
-    description: 'Record of a chigiri.inheritanceChain succession handoff, documenting the transfer of cemetery rights, memorial stewardship, or plot ownership between parties.';
+    description: 'Record of inheritance chain succession handoff coordinated with chigiri.inheritanceChain under the TIGHT succession handoff pair protocol.';
     displayName: 'Succession Handoff Record';
     icon: {
       type: 'blueprint';
@@ -146,13 +167,13 @@ export interface SuccessionHandoffRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      landRecords: $ObjectMetadata.Link<CemeteryLandAttestation, true>;
+      referencedCeremonies: $ObjectMetadata.Link<ChinkonRemembranceAttestation, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,15 +182,21 @@ export interface SuccessionHandoffRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ChainComplete'
+       *   display name: 'CanonicalTargetId'
        */
-      chainComplete: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrossActorPairStatus'
+       */
+      crossActorPairStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,9 +224,9 @@ export interface SuccessionHandoffRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HandoffSequence'
+       *   display name: 'HandoffReference'
        */
-      handoffSequence: $PropertyDef<'integer', 'nullable', 'single'>;
+      handoffReference: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +236,27 @@ export interface SuccessionHandoffRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'InheritanceChainId'
+       *   display name: 'OntologyVerificationState'
        */
-      inheritanceChainId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TransferType'
+       *   display name: 'PredecessorNameRomaji'
        */
-      transferType: $PropertyDef<'string', 'nullable', 'single'>;
+      predecessorNameRomaji: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SuccessorNameRomaji'
+       */
+      successorNameRomaji: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
