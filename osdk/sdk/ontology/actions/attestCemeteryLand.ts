@@ -11,14 +11,26 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace attestCemeteryLand {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    createdAt: {
-      displayName: 'CreatedAt';
+    attestationTimestamp: {
+      displayName: 'AttestationTimestamp';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'timestamp';
     };
-    dedicationDate: {
-      displayName: 'DedicationDate';
+    attestingAuthority: {
+      displayName: 'AttestingAuthority';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    createdAt: {
+      displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
@@ -47,35 +59,29 @@ export namespace attestCemeteryLand {
       nullable: false;
       type: 'string';
     };
-    issuingAuthority: {
-      displayName: 'IssuingAuthority';
+    landAreaSquareMeters: {
+      displayName: 'LandAreaSquareMeters';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    maintenanceCovenantActive: {
-      displayName: 'MaintenanceCovenantActive';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    occupiedPlots: {
-      displayName: 'OccupiedPlots';
-      multiplicity: false;
-      nullable: true;
-      type: 'integer';
-    };
-    parcelDesignation: {
-      displayName: 'ParcelDesignation';
+    plotIdentifier: {
+      displayName: 'PlotIdentifier';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    totalPlots: {
-      displayName: 'TotalPlots';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
-      type: 'integer';
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -89,15 +95,25 @@ export namespace attestCemeteryLand {
       nullable: false;
       type: 'string';
     };
+    waqfDesignation: {
+      displayName: 'WaqfDesignation';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
   };
 
   /**
-   * Create or update a cemetery land attestation record, verifying parcel boundaries and activating the perpetual maintenance covenant.
+   * Create or update a cemetery land attestation record, binding a physical plot to the shidemori substrate under waqf-equivalent designation.
    */
   export interface Params {
-    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly attestationTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly dedicationDate: ActionParam.PrimitiveType<'timestamp'>;
+    readonly attestingAuthority: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -107,25 +123,25 @@ export namespace attestCemeteryLand {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly issuingAuthority?: ActionParam.PrimitiveType<'string'> | null;
+    readonly landAreaSquareMeters: ActionParam.PrimitiveType<'double'>;
 
-    readonly maintenanceCovenantActive?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly occupiedPlots?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly plotIdentifier: ActionParam.PrimitiveType<'string'>;
 
-    readonly parcelDesignation: ActionParam.PrimitiveType<'string'>;
-
-    readonly totalPlots: ActionParam.PrimitiveType<'integer'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
+
+    readonly waqfDesignation?: ActionParam.PrimitiveType<'boolean'> | null;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Create or update a cemetery land attestation record, verifying parcel boundaries and activating the perpetual maintenance covenant.
+     * Create or update a cemetery land attestation record, binding a physical plot to the shidemori substrate under waqf-equivalent designation.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: attestCemeteryLand.Params,
@@ -140,30 +156,32 @@ export namespace attestCemeteryLand {
 }
 
 /**
- * Create or update a cemetery land attestation record, verifying parcel boundaries and activating the perpetual maintenance covenant.
+ * Create or update a cemetery land attestation record, binding a physical plot to the shidemori substrate under waqf-equivalent designation.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"timestamp">} [attestationTimestamp]
+ * @param {ActionParam.PrimitiveType<"string">} attestingAuthority
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"timestamp">} dedicationDate
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [issuingAuthority]
- * @param {ActionParam.PrimitiveType<"boolean">} [maintenanceCovenantActive]
- * @param {ActionParam.PrimitiveType<"integer">} [occupiedPlots]
- * @param {ActionParam.PrimitiveType<"string">} parcelDesignation
- * @param {ActionParam.PrimitiveType<"integer">} totalPlots
+ * @param {ActionParam.PrimitiveType<"double">} landAreaSquareMeters
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} plotIdentifier
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
+ * @param {ActionParam.PrimitiveType<"boolean">} [waqfDesignation]
  */
 export interface attestCemeteryLand extends ActionDefinition<attestCemeteryLand.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'attestCemeteryLand';
-    description: 'Create or update a cemetery land attestation record, verifying parcel boundaries and activating the perpetual maintenance covenant.';
+    description: 'Create or update a cemetery land attestation record, binding a physical plot to the shidemori substrate under waqf-equivalent designation.';
     displayName: 'Attest Cemetery Land';
     modifiedEntities: {
       CemeteryLandAttestation: {

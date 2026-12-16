@@ -8,20 +8,26 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace initiateShidemoriReview {
+export namespace initiateSilenReview {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    charterGateStatus: {
+      displayName: 'CharterGateStatus';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    doctrinalTraditionsCovered: {
-      displayName: 'DoctrinalTraditionsCovered';
-      multiplicity: false;
-      nullable: true;
-      type: 'integer';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -47,22 +53,28 @@ export namespace initiateShidemoriReview {
       nullable: false;
       type: 'string';
     };
-    reviewerActor: {
-      displayName: 'ReviewerActor';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    reviewCycleId: {
+      displayName: 'ReviewCycleId';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    reviewStatus: {
-      displayName: 'ReviewStatus';
+    reviewerActorRef: {
+      displayName: 'ReviewerActorRef';
       multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    reviewSubject: {
-      displayName: 'ReviewSubject';
-      multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     reviewTimestamp: {
@@ -83,15 +95,23 @@ export namespace initiateShidemoriReview {
       nullable: false;
       type: 'string';
     };
+    waveNumber: {
+      displayName: 'WaveNumber';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
   };
 
   /**
-   * Open a cross-doctrinal review for a memorial publication or grief literature before kataribe publication.
+   * Initiate a silen review cycle for the shidemori actor within the 10-actor 30min-loop wave, validating charter gates and cross-actor integrity.
    */
   export interface Params {
-    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly doctrinalTraditionsCovered?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly charterGateStatus: ActionParam.PrimitiveType<'string'>;
+
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -101,84 +121,91 @@ export namespace initiateShidemoriReview {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly reviewerActor: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly reviewStatus: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly reviewSubject: ActionParam.PrimitiveType<'string'>;
+    readonly reviewCycleId: ActionParam.PrimitiveType<'string'>;
+
+    readonly reviewerActorRef?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly reviewTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
+
+    readonly waveNumber: ActionParam.PrimitiveType<'integer'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Open a cross-doctrinal review for a memorial publication or grief literature before kataribe publication.
+     * Initiate a silen review cycle for the shidemori actor within the 10-actor 30min-loop wave, validating charter gates and cross-actor integrity.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: initiateShidemoriReview.Params,
+      args: initiateSilenReview.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<initiateShidemoriReview.Params>,
+      args: ReadonlyArray<initiateSilenReview.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Open a cross-doctrinal review for a memorial publication or grief literature before kataribe publication.
+ * Initiate a silen review cycle for the shidemori actor within the 10-actor 30min-loop wave, validating charter gates and cross-actor integrity.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} charterGateStatus
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"integer">} [doctrinalTraditionsCovered]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} reviewerActor
- * @param {ActionParam.PrimitiveType<"string">} reviewStatus
- * @param {ActionParam.PrimitiveType<"string">} reviewSubject
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} reviewCycleId
+ * @param {ActionParam.PrimitiveType<"string">} [reviewerActorRef]
  * @param {ActionParam.PrimitiveType<"timestamp">} [reviewTimestamp]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
+ * @param {ActionParam.PrimitiveType<"integer">} waveNumber
  */
-export interface initiateShidemoriReview extends ActionDefinition<initiateShidemoriReview.Signatures> {
+export interface initiateSilenReview extends ActionDefinition<initiateSilenReview.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'initiateShidemoriReview';
-    description: 'Open a cross-doctrinal review for a memorial publication or grief literature before kataribe publication.';
-    displayName: 'Initiate Shidemori Review';
+    apiName: 'initiateSilenReview';
+    description: 'Initiate a silen review cycle for the shidemori actor within the 10-actor 30min-loop wave, validating charter gates and cross-actor integrity.';
+    displayName: 'Initiate Silen Review';
     modifiedEntities: {
       SilenShidemoriReview: {
         created: true;
         modified: false;
       };
     };
-    parameters: initiateShidemoriReview.ParamsDefinition;
-    rid: 'ri.action.initiate-shidemori-review';
+    parameters: initiateSilenReview.ParamsDefinition;
+    rid: 'ri.action.initiate-silen-review';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'initiate-shidemori-review';
+    unsanitizedApiName: 'initiate-silen-review';
 
-    signatures: initiateShidemoriReview.Signatures;
+    signatures: initiateSilenReview.Signatures;
   };
-  apiName: 'initiateShidemoriReview';
+  apiName: 'initiateSilenReview';
   type: 'action';
-  unsanitizedApiName: 'initiate-shidemori-review';
+  unsanitizedApiName: 'initiate-silen-review';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const initiateShidemoriReview: initiateShidemoriReview = {
-  apiName: 'initiateShidemoriReview',
+export const initiateSilenReview: initiateSilenReview = {
+  apiName: 'initiateSilenReview',
   type: 'action',
-  unsanitizedApiName: 'initiate-shidemori-review',
+  unsanitizedApiName: 'initiate-silen-review',
   osdkMetadata: $osdkMetadata,
 };

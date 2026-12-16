@@ -2,7 +2,7 @@
   "actionTypes": {
     "approve-mortuary-engagement": {
       "apiName": "approve-mortuary-engagement",
-      "description": "Approve a Public Fund disbursement for an external mortuary engagement under the toritate framework.",
+      "description": "Approve an external mortuary engagement under toritate coordination, validating fund allocation ratios and public fund eligibility.",
       "displayName": "Approve Mortuary Engagement",
       "operations": [
         {
@@ -11,6 +11,24 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "ceremonyType": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CeremonyType",
+          "required": true,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -29,15 +47,6 @@
           "required": true,
           "typeClasses": []
         },
-        "engagementEnd": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "EngagementEnd",
-          "required": false,
-          "typeClasses": []
-        },
         "engagementReference": {
           "dataType": {
             "type": "string"
@@ -47,12 +56,12 @@
           "required": true,
           "typeClasses": []
         },
-        "engagementStart": {
+        "engagementStartTimestamp": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "EngagementStart",
+          "displayName": "EngagementStartTimestamp",
           "required": false,
           "typeClasses": []
         },
@@ -63,6 +72,15 @@
           "description": "",
           "displayName": "EntityId",
           "required": true,
+          "typeClasses": []
+        },
+        "estimatedCostYen": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "EstimatedCostYen",
+          "required": false,
           "typeClasses": []
         },
         "executionMode": {
@@ -92,13 +110,13 @@
             }
           }
         },
-        "fundAllocationAmount": {
+        "fundAllocationRatio": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "FundAllocationAmount",
-          "required": true,
+          "displayName": "FundAllocationRatio",
+          "required": false,
           "typeClasses": []
         },
         "governanceStatus": {
@@ -136,21 +154,30 @@
             }
           }
         },
-        "publicFundDisbursementApproved": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "PublicFundDisbursementApproved",
-          "required": false,
-          "typeClasses": []
-        },
-        "serviceScope": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ServiceScope",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "serviceProviderName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ServiceProviderName",
           "required": true,
           "typeClasses": []
         },
@@ -178,7 +205,7 @@
     },
     "attest-cemetery-land": {
       "apiName": "attest-cemetery-land",
-      "description": "Create or update a cemetery land attestation record, verifying parcel boundaries and activating the perpetual maintenance covenant.",
+      "description": "Create or update a cemetery land attestation record, binding a physical plot to the shidemori substrate under waqf-equivalent designation.",
       "displayName": "Attest Cemetery Land",
       "operations": [
         {
@@ -187,21 +214,39 @@
         }
       ],
       "parameters": {
+        "attestationTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "AttestationTimestamp",
+          "required": false,
+          "typeClasses": []
+        },
+        "attestingAuthority": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "AttestingAuthority",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "dedicationDate": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "DedicationDate",
           "required": true,
           "typeClasses": []
         },
@@ -285,49 +330,40 @@
             }
           }
         },
-        "issuingAuthority": {
+        "landAreaSquareMeters": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "LandAreaSquareMeters",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "IssuingAuthority",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "maintenanceCovenantActive": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "MaintenanceCovenantActive",
-          "required": false,
-          "typeClasses": []
-        },
-        "occupiedPlots": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "OccupiedPlots",
-          "required": false,
-          "typeClasses": []
-        },
-        "parcelDesignation": {
+        "plotIdentifier": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ParcelDesignation",
+          "displayName": "PlotIdentifier",
           "required": true,
           "typeClasses": []
         },
-        "totalPlots": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "TotalPlots",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -347,6 +383,15 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
+        },
+        "waqfDesignation": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "WaqfDesignation",
+          "required": false,
+          "typeClasses": []
         }
       },
       "rid": "ri.action.attest-cemetery-land",
@@ -354,7 +399,7 @@
     },
     "execute-succession-handoff": {
       "apiName": "execute-succession-handoff",
-      "description": "Record a chigiri.inheritanceChain succession handoff transferring cemetery rights or memorial stewardship.",
+      "description": "Execute an inheritance chain succession handoff coordinated with chigiri.inheritanceChain under the TIGHT succession handoff pair protocol.",
       "displayName": "Execute Succession Handoff",
       "operations": [
         {
@@ -363,12 +408,12 @@
         }
       ],
       "parameters": {
-        "chainComplete": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "ChainComplete",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -379,6 +424,15 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
+          "typeClasses": []
+        },
+        "crossActorPairStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CrossActorPairStatus",
+          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -461,12 +515,12 @@
             }
           }
         },
-        "handoffSequence": {
+        "handoffReference": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "HandoffSequence",
+          "displayName": "HandoffReference",
           "required": true,
           "typeClasses": []
         },
@@ -476,24 +530,42 @@
           },
           "description": "",
           "displayName": "HandoffTimestamp",
-          "required": true,
-          "typeClasses": []
-        },
-        "inheritanceChainId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "InheritanceChainId",
           "required": false,
           "typeClasses": []
         },
-        "transferType": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "TransferType",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "predecessorNameRomaji": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PredecessorNameRomaji",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "successorNameRomaji": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SuccessorNameRomaji",
           "required": true,
           "typeClasses": []
         },
@@ -519,10 +591,10 @@
       "rid": "ri.action.execute-succession-handoff",
       "status": "ACTIVE"
     },
-    "initiate-shidemori-review": {
-      "apiName": "initiate-shidemori-review",
-      "description": "Open a cross-doctrinal review for a memorial publication or grief literature before kataribe publication.",
-      "displayName": "Initiate Shidemori Review",
+    "initiate-silen-review": {
+      "apiName": "initiate-silen-review",
+      "description": "Initiate a silen review cycle for the shidemori actor within the 10-actor 30min-loop wave, validating charter gates and cross-actor integrity.",
+      "displayName": "Initiate Silen Review",
       "operations": [
         {
           "objectTypeApiName": "SilenShidemoriReview",
@@ -530,6 +602,24 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "charterGateStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CharterGateStatus",
+          "required": true,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -539,12 +629,206 @@
           "required": true,
           "typeClasses": []
         },
-        "doctrinalTraditionsCovered": {
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "reviewCycleId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ReviewCycleId",
+          "required": true,
+          "typeClasses": []
+        },
+        "reviewTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ReviewTimestamp",
+          "required": false,
+          "typeClasses": []
+        },
+        "reviewerActorRef": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ReviewerActorRef",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        },
+        "waveNumber": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "DoctrinalTraditionsCovered",
+          "displayName": "WaveNumber",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.initiate-silen-review",
+      "status": "ACTIVE"
+    },
+    "mint-memorial-nft": {
+      "apiName": "mint-memorial-nft",
+      "description": "Mint a memorial NFT paired with musubi.funeral_ceremony under the TIGHT memorial NFT mint pair protocol.",
+      "displayName": "Mint Memorial NFT",
+      "operations": [
+        {
+          "objectTypeApiName": "MemorialNftAttestation",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "associatedCeremonyId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "AssociatedCeremonyId",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "crossActorPairStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CrossActorPairStatus",
           "required": false,
           "typeClasses": []
         },
@@ -628,39 +912,39 @@
             }
           }
         },
-        "reviewStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ReviewStatus",
-          "required": true,
-          "typeClasses": []
-        },
-        "reviewSubject": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ReviewSubject",
-          "required": true,
-          "typeClasses": []
-        },
-        "reviewTimestamp": {
+        "mintTimestamp": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "ReviewTimestamp",
-          "required": false,
+          "displayName": "MintTimestamp",
+          "required": true,
           "typeClasses": []
         },
-        "reviewerActor": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ReviewerActor",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "tokenIdentifier": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TokenIdentifier",
           "required": true,
           "typeClasses": []
         },
@@ -683,20 +967,38 @@
           "typeClasses": []
         }
       },
-      "rid": "ri.action.initiate-shidemori-review",
+      "rid": "ri.action.mint-memorial-nft",
       "status": "ACTIVE"
     },
-    "mint-memorial-nft": {
-      "apiName": "mint-memorial-nft",
-      "description": "Initiate the musubi.funeral_ceremony tight mint pair to create a memorial NFT attestation for a deceased individual.",
-      "displayName": "Mint Memorial NFT",
+    "record-chinkon-ceremony": {
+      "apiName": "record-chinkon-ceremony",
+      "description": "Record a chinkon (鎮魂) ceremony attestation, coordinating with musubi.funeral_ceremony and kokoro.grief_support cross-actor references.",
+      "displayName": "Record Chinkon Ceremony",
       "operations": [
         {
-          "objectTypeApiName": "MemorialNftAttestation",
+          "objectTypeApiName": "ChinkonRemembranceAttestation",
           "type": "createObject"
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "ceremonyDate": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CeremonyDate",
+          "required": true,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -704,15 +1006,6 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
-          "typeClasses": []
-        },
-        "crossDoctrinalEndorsed": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "CrossDoctrinalEndorsed",
-          "required": false,
           "typeClasses": []
         },
         "deceasedNameRomaji": {
@@ -804,197 +1097,48 @@
             }
           }
         },
-        "memorialTokenUri": {
+        "griefSupportActorRef": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "MemorialTokenUri",
+          "displayName": "GriefSupportActorRef",
           "required": false,
           "typeClasses": []
         },
-        "mintPairId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "MintPairId",
-          "required": true,
-          "typeClasses": []
-        },
-        "mintTimestamp": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "MintTimestamp",
-          "required": true,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.mint-memorial-nft",
-      "status": "ACTIVE"
-    },
-    "record-chinkon-ceremony": {
-      "apiName": "record-chinkon-ceremony",
-      "description": "Log a chinkon remembrance ceremony with participant details and optionally activate kokoro.grief_support continuity.",
-      "displayName": "Record Chinkon Ceremony",
-      "operations": [
-        {
-          "objectTypeApiName": "ChinkonRemembranceAttestation",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "ceremonyDate": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CeremonyDate",
-          "required": true,
-          "typeClasses": []
-        },
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
+        "memorialPublicationFlag": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "griefSupportLinked": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "GriefSupportLinked",
+          "displayName": "MemorialPublicationFlag",
           "required": false,
           "typeClasses": []
         },
-        "officiatingActor": {
+        "officiatingPriestName": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "OfficiatingActor",
+          "displayName": "OfficiatingPriestName",
           "required": true,
           "typeClasses": []
         },
-        "participantCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "ParticipantCount",
-          "required": true,
-          "typeClasses": []
-        },
-        "remembranceTextSummary": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RemembranceTextSummary",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -1023,117 +1167,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-shidemori under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "CemeteryLandAttestation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1142,20 +1278,38 @@
       },
       "linkTypes": [
         {
-          "apiName": "memorialRecords",
+          "apiName": "supportedEngagements",
           "cardinality": "MANY",
-          "displayName": "memorialRecords",
-          "linkTypeRid": "ri.CemeteryLandAttestation.cemetery-contains-memorial.MemorialNftAttestation",
-          "objectTypeApiName": "MemorialNftAttestation",
+          "displayName": "supportedEngagements",
+          "linkTypeRid": "ri.CemeteryLandAttestation.cemetery-land-supports-engagement.ExternalMortuaryEngagement",
+          "objectTypeApiName": "ExternalMortuaryEngagement",
           "status": "ACTIVE"
         },
         {
-          "apiName": "handoffRecord",
+          "apiName": "reviewingRecord",
           "cardinality": "ONE",
-          "displayName": "handoffRecord",
+          "displayName": "reviewingRecord",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SuccessionHandoffRecord.handoff-transfers-cemetery-rights.CemeteryLandAttestation",
-          "objectTypeApiName": "SuccessionHandoffRecord",
+          "linkTypeRid": "ri.SilenShidemoriReview.silen-review-covers-land-attestation.CemeteryLandAttestation",
+          "objectTypeApiName": "SilenShidemoriReview",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.shidemori-memorial-cemetery-to-repository-anchor.CemeteryLandAttestation",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.shidemori-memorial-cemetery-to-canonical-parent.CemeteryLandAttestation",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1163,7 +1317,7 @@
         "aliases": [],
         "apiName": "CemeteryLandAttestation",
         "datasources": [],
-        "description": "Waqf-equivalent cemetery land record attesting to the dedication, boundaries, and perpetual maintenance covenant of a burial ground under the shidemori substrate.",
+        "description": "Waqf-equivalent cemetery land attestation record binding a physical plot to the shidemori substrate under ISIC Rev.5 9630 classification.",
         "displayName": "Cemetery Land Attestation",
         "icon": {
           "color": "#2D72D2",
@@ -1173,24 +1327,48 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "createdAt": {
+          "attestationTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "CreatedAt",
-            "rid": "ri.CemeteryLandAttestation.createdAt",
+            "displayName": "AttestationTimestamp",
+            "rid": "ri.CemeteryLandAttestation.attestationTimestamp",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "dedicationDate": {
+          "attestingAuthority": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "AttestingAuthority",
+            "rid": "ri.CemeteryLandAttestation.attestingAuthority",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CemeteryLandAttestation.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "DedicationDate",
-            "rid": "ri.CemeteryLandAttestation.dedicationDate",
+            "displayName": "CreatedAt",
+            "rid": "ri.CemeteryLandAttestation.createdAt",
             "status": {
               "type": "active"
             },
@@ -1245,60 +1423,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "issuingAuthority": {
+          "landAreaSquareMeters": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "LandAreaSquareMeters",
+            "rid": "ri.CemeteryLandAttestation.landAreaSquareMeters",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "IssuingAuthority",
-            "rid": "ri.CemeteryLandAttestation.issuingAuthority",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CemeteryLandAttestation.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "maintenanceCovenantActive": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "MaintenanceCovenantActive",
-            "rid": "ri.CemeteryLandAttestation.maintenanceCovenantActive",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "occupiedPlots": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "OccupiedPlots",
-            "rid": "ri.CemeteryLandAttestation.occupiedPlots",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "parcelDesignation": {
+          "plotIdentifier": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ParcelDesignation",
-            "rid": "ri.CemeteryLandAttestation.parcelDesignation",
+            "displayName": "PlotIdentifier",
+            "rid": "ri.CemeteryLandAttestation.plotIdentifier",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "totalPlots": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "TotalPlots",
-            "rid": "ri.CemeteryLandAttestation.totalPlots",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CemeteryLandAttestation.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1328,6 +1494,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
+          },
+          "waqfDesignation": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "WaqfDesignation",
+            "rid": "ri.CemeteryLandAttestation.waqfDesignation",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           }
         },
         "rid": "ri.CemeteryLandAttestation",
@@ -1339,7 +1517,7 @@
     "ChinkonRemembranceAttestation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1348,20 +1526,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "memorials",
+          "apiName": "producedMemorialNfts",
           "cardinality": "MANY",
-          "displayName": "memorials",
-          "linkTypeRid": "ri.ChinkonRemembranceAttestation.ceremony-produces-memorial.MemorialNftAttestation",
+          "displayName": "producedMemorialNfts",
+          "linkTypeRid": "ri.ChinkonRemembranceAttestation.chinkon-ceremony-produces-memorial-nft.MemorialNftAttestation",
           "objectTypeApiName": "MemorialNftAttestation",
           "status": "ACTIVE"
         },
         {
-          "apiName": "reviewRecord",
+          "apiName": "originatingHandoff",
           "cardinality": "ONE",
-          "displayName": "reviewRecord",
+          "displayName": "originatingHandoff",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SilenShidemoriReview.review-covers-publication.ChinkonRemembranceAttestation",
-          "objectTypeApiName": "SilenShidemoriReview",
+          "linkTypeRid": "ri.SuccessionHandoffRecord.succession-handoff-references-ceremony.ChinkonRemembranceAttestation",
+          "objectTypeApiName": "SuccessionHandoffRecord",
           "status": "ACTIVE"
         }
       ],
@@ -1369,7 +1547,7 @@
         "aliases": [],
         "apiName": "ChinkonRemembranceAttestation",
         "datasources": [],
-        "description": "Record of a chinkon (鎮魂) remembrance ceremony attestation, documenting the spiritual transition rite and its associated memorial activities.",
+        "description": "Record of a chinkon (鎮魂) ceremony attesting to the spiritual transition and remembrance of the deceased, coordinated with musubi.funeral_ceremony.",
         "displayName": "Chinkon Remembrance Attestation",
         "icon": {
           "color": "#2D72D2",
@@ -1379,6 +1557,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ChinkonRemembranceAttestation.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "ceremonyDate": {
             "dataType": {
               "type": "timestamp"
@@ -1397,6 +1587,18 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.ChinkonRemembranceAttestation.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "deceasedNameRomaji": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DeceasedNameRomaji",
+            "rid": "ri.ChinkonRemembranceAttestation.deceasedNameRomaji",
             "status": {
               "type": "active"
             },
@@ -1451,48 +1653,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "griefSupportLinked": {
+          "griefSupportActorRef": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GriefSupportActorRef",
+            "rid": "ri.ChinkonRemembranceAttestation.griefSupportActorRef",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "memorialPublicationFlag": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "GriefSupportLinked",
-            "rid": "ri.ChinkonRemembranceAttestation.griefSupportLinked",
+            "displayName": "MemorialPublicationFlag",
+            "rid": "ri.ChinkonRemembranceAttestation.memorialPublicationFlag",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "officiatingActor": {
+          "officiatingPriestName": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "OfficiatingActor",
-            "rid": "ri.ChinkonRemembranceAttestation.officiatingActor",
+            "displayName": "OfficiatingPriestName",
+            "rid": "ri.ChinkonRemembranceAttestation.officiatingPriestName",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "participantCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "ParticipantCount",
-            "rid": "ri.ChinkonRemembranceAttestation.participantCount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "remembranceTextSummary": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RemembranceTextSummary",
-            "rid": "ri.ChinkonRemembranceAttestation.remembranceTextSummary",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ChinkonRemembranceAttestation.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ChinkonRemembranceAttestation.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1533,7 +1747,7 @@
     "ExternalMortuaryEngagement": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1542,12 +1756,21 @@
       },
       "linkTypes": [
         {
-          "apiName": "memorialRecord",
+          "apiName": "supportingLandAttestation",
           "cardinality": "ONE",
-          "displayName": "memorialRecord",
+          "displayName": "supportingLandAttestation",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.MemorialNftAttestation.memorial-requires-mortuary-engagement.ExternalMortuaryEngagement",
-          "objectTypeApiName": "MemorialNftAttestation",
+          "linkTypeRid": "ri.CemeteryLandAttestation.cemetery-land-supports-engagement.ExternalMortuaryEngagement",
+          "objectTypeApiName": "CemeteryLandAttestation",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "reviewingRecord",
+          "cardinality": "ONE",
+          "displayName": "reviewingRecord",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.SilenShidemoriReview.silen-review-validates-engagement.ExternalMortuaryEngagement",
+          "objectTypeApiName": "SilenShidemoriReview",
           "status": "ACTIVE"
         }
       ],
@@ -1555,7 +1778,7 @@
         "aliases": [],
         "apiName": "ExternalMortuaryEngagement",
         "datasources": [],
-        "description": "Contractual engagement record for mortuary services provided by external parties under the toritate cemetery maintenance and Public Fund framework.",
+        "description": "Public-fund mortuary engagement record linking an external mortuary service provider to a deceased's burial or cremation plan under toritate coordination.",
         "displayName": "External Mortuary Engagement",
         "icon": {
           "color": "#2D72D2",
@@ -1565,6 +1788,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ExternalMortuaryEngagement.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ceremonyType": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CeremonyType",
+            "rid": "ri.ExternalMortuaryEngagement.ceremonyType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1589,18 +1836,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "engagementEnd": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "EngagementEnd",
-            "rid": "ri.ExternalMortuaryEngagement.engagementEnd",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "engagementReference": {
             "dataType": {
               "type": "string"
@@ -1613,12 +1848,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "engagementStart": {
+          "engagementStartTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "EngagementStart",
-            "rid": "ri.ExternalMortuaryEngagement.engagementStart",
+            "displayName": "EngagementStartTimestamp",
+            "rid": "ri.ExternalMortuaryEngagement.engagementStartTimestamp",
             "status": {
               "type": "active"
             },
@@ -1637,6 +1872,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "estimatedCostYen": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "EstimatedCostYen",
+            "rid": "ri.ExternalMortuaryEngagement.estimatedCostYen",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1649,12 +1896,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "fundAllocationAmount": {
+          "fundAllocationRatio": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "FundAllocationAmount",
-            "rid": "ri.ExternalMortuaryEngagement.fundAllocationAmount",
+            "displayName": "FundAllocationRatio",
+            "rid": "ri.ExternalMortuaryEngagement.fundAllocationRatio",
             "status": {
               "type": "active"
             },
@@ -1673,24 +1920,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "publicFundDisbursementApproved": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "PublicFundDisbursementApproved",
-            "rid": "ri.ExternalMortuaryEngagement.publicFundDisbursementApproved",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ExternalMortuaryEngagement.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "serviceScope": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ServiceScope",
-            "rid": "ri.ExternalMortuaryEngagement.serviceScope",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ExternalMortuaryEngagement.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "serviceProviderName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ServiceProviderName",
+            "rid": "ri.ExternalMortuaryEngagement.serviceProviderName",
             "status": {
               "type": "active"
             },
@@ -1731,7 +1990,7 @@
     "MemorialNftAttestation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1740,28 +1999,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "cemeteryTract",
+          "apiName": "originatingCeremony",
           "cardinality": "ONE",
-          "displayName": "cemeteryTract",
+          "displayName": "originatingCeremony",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.CemeteryLandAttestation.cemetery-contains-memorial.MemorialNftAttestation",
-          "objectTypeApiName": "CemeteryLandAttestation",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "engagements",
-          "cardinality": "MANY",
-          "displayName": "engagements",
-          "linkTypeRid": "ri.MemorialNftAttestation.memorial-requires-mortuary-engagement.ExternalMortuaryEngagement",
-          "objectTypeApiName": "ExternalMortuaryEngagement",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "ceremonyRecord",
-          "cardinality": "ONE",
-          "displayName": "ceremonyRecord",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ChinkonRemembranceAttestation.ceremony-produces-memorial.MemorialNftAttestation",
+          "linkTypeRid": "ri.ChinkonRemembranceAttestation.chinkon-ceremony-produces-memorial-nft.MemorialNftAttestation",
           "objectTypeApiName": "ChinkonRemembranceAttestation",
           "status": "ACTIVE"
         }
@@ -1770,7 +2012,7 @@
         "aliases": [],
         "apiName": "MemorialNftAttestation",
         "datasources": [],
-        "description": "On-chain memorial NFT record minted through the musubi.funeral_ceremony tight pair, linking a deceased individual to a permanent digital memorial.",
+        "description": "On-chain memorial NFT mint record paired with musubi.funeral_ceremony under the TIGHT memorial NFT mint pair protocol.",
         "displayName": "Memorial NFT Attestation",
         "icon": {
           "color": "#2D72D2",
@@ -1780,6 +2022,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "associatedCeremonyId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "AssociatedCeremonyId",
+            "rid": "ri.MemorialNftAttestation.associatedCeremonyId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MemorialNftAttestation.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1792,24 +2058,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "crossDoctrinalEndorsed": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "CrossDoctrinalEndorsed",
-            "rid": "ri.MemorialNftAttestation.crossDoctrinalEndorsed",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "deceasedNameRomaji": {
+          "crossActorPairStatus": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "DeceasedNameRomaji",
-            "rid": "ri.MemorialNftAttestation.deceasedNameRomaji",
+            "displayName": "CrossActorPairStatus",
+            "rid": "ri.MemorialNftAttestation.crossActorPairStatus",
             "status": {
               "type": "active"
             },
@@ -1864,36 +2118,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "memorialTokenUri": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "MemorialTokenUri",
-            "rid": "ri.MemorialNftAttestation.memorialTokenUri",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "mintPairId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "MintPairId",
-            "rid": "ri.MemorialNftAttestation.mintPairId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "mintTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "MintTimestamp",
             "rid": "ri.MemorialNftAttestation.mintTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MemorialNftAttestation.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MemorialNftAttestation.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "tokenIdentifier": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TokenIdentifier",
+            "rid": "ri.MemorialNftAttestation.tokenIdentifier",
             "status": {
               "type": "active"
             },
@@ -1934,7 +2200,7 @@
     "SilenShidemoriReview": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1943,11 +2209,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "reviewedCeremonies",
+          "apiName": "coveredLandAttestations",
           "cardinality": "MANY",
-          "displayName": "reviewedCeremonies",
-          "linkTypeRid": "ri.SilenShidemoriReview.review-covers-publication.ChinkonRemembranceAttestation",
-          "objectTypeApiName": "ChinkonRemembranceAttestation",
+          "displayName": "coveredLandAttestations",
+          "linkTypeRid": "ri.SilenShidemoriReview.silen-review-covers-land-attestation.CemeteryLandAttestation",
+          "objectTypeApiName": "CemeteryLandAttestation",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "validatedEngagements",
+          "cardinality": "MANY",
+          "displayName": "validatedEngagements",
+          "linkTypeRid": "ri.SilenShidemoriReview.silen-review-validates-engagement.ExternalMortuaryEngagement",
+          "objectTypeApiName": "ExternalMortuaryEngagement",
           "status": "ACTIVE"
         }
       ],
@@ -1955,8 +2229,8 @@
         "aliases": [],
         "apiName": "SilenShidemoriReview",
         "datasources": [],
-        "description": "Cross-doctrinal review record for memorial publications and grief literature, ensuring alignment across traditions before kataribe publication.",
-        "displayName": "Silent Shidemori Review",
+        "description": "Governed review record for the shidemori actor within the 10-actor 30min-loop wave, validating charter gates and cross-actor coordination integrity.",
+        "displayName": "Silen Shidemori Review",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1965,24 +2239,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "createdAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CreatedAt",
-            "rid": "ri.SilenShidemoriReview.createdAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SilenShidemoriReview.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "doctrinalTraditionsCovered": {
+          "charterGateStatus": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "DoctrinalTraditionsCovered",
-            "rid": "ri.SilenShidemoriReview.doctrinalTraditionsCovered",
+            "displayName": "CharterGateStatus",
+            "rid": "ri.SilenShidemoriReview.charterGateStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.SilenShidemoriReview.createdAt",
             "status": {
               "type": "active"
             },
@@ -2037,24 +2323,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "reviewStatus": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ReviewStatus",
-            "rid": "ri.SilenShidemoriReview.reviewStatus",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SilenShidemoriReview.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "reviewSubject": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ReviewSubject",
-            "rid": "ri.SilenShidemoriReview.reviewSubject",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SilenShidemoriReview.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reviewCycleId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ReviewCycleId",
+            "rid": "ri.SilenShidemoriReview.reviewCycleId",
             "status": {
               "type": "active"
             },
@@ -2073,12 +2371,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "reviewerActor": {
+          "reviewerActorRef": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ReviewerActor",
-            "rid": "ri.SilenShidemoriReview.reviewerActor",
+            "displayName": "ReviewerActorRef",
+            "rid": "ri.SilenShidemoriReview.reviewerActorRef",
             "status": {
               "type": "active"
             },
@@ -2108,6 +2406,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
+          },
+          "waveNumber": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "WaveNumber",
+            "rid": "ri.SilenShidemoriReview.waveNumber",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           }
         },
         "rid": "ri.SilenShidemoriReview",
@@ -2119,7 +2429,7 @@
     "SuccessionHandoffRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2128,11 +2438,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "landRecords",
+          "apiName": "referencedCeremonies",
           "cardinality": "MANY",
-          "displayName": "landRecords",
-          "linkTypeRid": "ri.SuccessionHandoffRecord.handoff-transfers-cemetery-rights.CemeteryLandAttestation",
-          "objectTypeApiName": "CemeteryLandAttestation",
+          "displayName": "referencedCeremonies",
+          "linkTypeRid": "ri.SuccessionHandoffRecord.succession-handoff-references-ceremony.ChinkonRemembranceAttestation",
+          "objectTypeApiName": "ChinkonRemembranceAttestation",
           "status": "ACTIVE"
         }
       ],
@@ -2140,7 +2450,7 @@
         "aliases": [],
         "apiName": "SuccessionHandoffRecord",
         "datasources": [],
-        "description": "Record of a chigiri.inheritanceChain succession handoff, documenting the transfer of cemetery rights, memorial stewardship, or plot ownership between parties.",
+        "description": "Record of inheritance chain succession handoff coordinated with chigiri.inheritanceChain under the TIGHT succession handoff pair protocol.",
         "displayName": "Succession Handoff Record",
         "icon": {
           "color": "#2D72D2",
@@ -2150,12 +2460,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "chainComplete": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "ChainComplete",
-            "rid": "ri.SuccessionHandoffRecord.chainComplete",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SuccessionHandoffRecord.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -2168,6 +2478,18 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.SuccessionHandoffRecord.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "crossActorPairStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CrossActorPairStatus",
+            "rid": "ri.SuccessionHandoffRecord.crossActorPairStatus",
             "status": {
               "type": "active"
             },
@@ -2222,12 +2544,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "handoffSequence": {
+          "handoffReference": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "HandoffSequence",
-            "rid": "ri.SuccessionHandoffRecord.handoffSequence",
+            "displayName": "HandoffReference",
+            "rid": "ri.SuccessionHandoffRecord.handoffReference",
             "status": {
               "type": "active"
             },
@@ -2246,24 +2568,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "inheritanceChainId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "InheritanceChainId",
-            "rid": "ri.SuccessionHandoffRecord.inheritanceChainId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SuccessionHandoffRecord.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "transferType": {
+          "predecessorNameRomaji": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TransferType",
-            "rid": "ri.SuccessionHandoffRecord.transferType",
+            "displayName": "PredecessorNameRomaji",
+            "rid": "ri.SuccessionHandoffRecord.predecessorNameRomaji",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SuccessionHandoffRecord.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "successorNameRomaji": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SuccessorNameRomaji",
+            "rid": "ri.SuccessionHandoffRecord.successorNameRomaji",
             "status": {
               "type": "active"
             },
@@ -2300,54 +2646,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "shidemoriMemorialCemeteryGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "shidemoriMemorialCemeteryGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.shidemori-memorial-cemetery-to-repository-anchor.CemeteryLandAttestation",
+          "objectTypeApiName": "CemeteryLandAttestation",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "shidemoriMemorialCemeteryDomainItems",
+          "cardinality": "MANY",
+          "displayName": "shidemoriMemorialCemeteryDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.shidemori-memorial-cemetery-to-canonical-parent.CemeteryLandAttestation",
+          "objectTypeApiName": "CemeteryLandAttestation",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiShidemori",
-    "description": "Ontology for the shidemori (死出守) religious-corp memorial and cemetery substrate, covering cemetery land attestations, memorial NFT minting, mortuary engagements, grief continuity, and cross-doctrinal",
+    "description": "Governed ontology for the shidemori (死出守) religious-corp memorial and cemetery substrate, covering land attestation, mortuary engagement, chinkon ceremony records, memorial NFT minting, succession han",
     "displayName": "Shidemori Memorial & Cemetery Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-shidemori-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

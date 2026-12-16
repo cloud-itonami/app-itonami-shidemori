@@ -1,7 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ChinkonRemembranceAttestation } from './ChinkonRemembranceAttestation.js';
+import type { CemeteryLandAttestation } from './CemeteryLandAttestation.js';
+import type { ExternalMortuaryEngagement } from './ExternalMortuaryEngagement.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,36 +18,46 @@ import type {
 
 export namespace SilenShidemoriReview {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'charterGateStatus'
     | 'createdAt'
-    | 'doctrinalTraditionsCovered'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'reviewerActor'
-    | 'reviewStatus'
-    | 'reviewSubject'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'reviewCycleId'
+    | 'reviewerActorRef'
     | 'reviewTimestamp'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'waveNumber';
 
   export interface Links {
-    readonly reviewedCeremonies: ChinkonRemembranceAttestation.ObjectSet;
+    readonly coveredLandAttestations: CemeteryLandAttestation.ObjectSet;
+    readonly validatedEngagements: ExternalMortuaryEngagement.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CreatedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly createdAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DoctrinalTraditionsCovered'
+     *   display name: 'CharterGateStatus'
      */
-    readonly doctrinalTraditionsCovered: $PropType['integer'] | undefined;
+    readonly charterGateStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CreatedAt'
+     */
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -74,21 +85,27 @@ export namespace SilenShidemoriReview {
     /**
      *   property status: active
      *
-     *   display name: 'ReviewerActor'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly reviewerActor: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReviewStatus'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly reviewStatus: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReviewSubject'
+     *   display name: 'ReviewCycleId'
      */
-    readonly reviewSubject: $PropType['string'] | undefined;
+    readonly reviewCycleId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReviewerActorRef'
+     */
+    readonly reviewerActorRef: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,6 +124,12 @@ export namespace SilenShidemoriReview {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'WaveNumber'
+     */
+    readonly waveNumber: $PropType['integer'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -137,8 +160,8 @@ export interface SilenShidemoriReview extends $ObjectTypeDefinition {
     strictProps: SilenShidemoriReview.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SilenShidemoriReview';
-    description: 'Cross-doctrinal review record for memorial publications and grief literature, ensuring alignment across traditions before kataribe publication.';
-    displayName: 'Silent Shidemori Review';
+    description: 'Governed review record for the shidemori actor within the 10-actor 30min-loop wave, validating charter gates and cross-actor coordination integrity.';
+    displayName: 'Silen Shidemori Review';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,13 +169,14 @@ export interface SilenShidemoriReview extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      reviewedCeremonies: $ObjectMetadata.Link<ChinkonRemembranceAttestation, true>;
+      coveredLandAttestations: $ObjectMetadata.Link<CemeteryLandAttestation, true>;
+      validatedEngagements: $ObjectMetadata.Link<ExternalMortuaryEngagement, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,15 +185,21 @@ export interface SilenShidemoriReview extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CreatedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DoctrinalTraditionsCovered'
+       *   display name: 'CharterGateStatus'
        */
-      doctrinalTraditionsCovered: $PropertyDef<'integer', 'nullable', 'single'>;
+      charterGateStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CreatedAt'
+       */
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,21 +227,27 @@ export interface SilenShidemoriReview extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ReviewerActor'
+       *   display name: 'OntologyVerificationState'
        */
-      reviewerActor: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReviewStatus'
+       *   display name: 'RepositoryAnchorId'
        */
-      reviewStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReviewSubject'
+       *   display name: 'ReviewCycleId'
        */
-      reviewSubject: $PropertyDef<'string', 'nullable', 'single'>;
+      reviewCycleId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReviewerActorRef'
+       */
+      reviewerActorRef: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,6 +266,12 @@ export interface SilenShidemoriReview extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'WaveNumber'
+       */
+      waveNumber: $PropertyDef<'integer', 'nullable', 'single'>;
     };
     rid: 'ri.SilenShidemoriReview';
     status: 'ACTIVE';

@@ -11,22 +11,28 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace mintMemorialNft {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    associatedCeremonyId: {
+      displayName: 'AssociatedCeremonyId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    crossDoctrinalEndorsed: {
-      displayName: 'CrossDoctrinalEndorsed';
+    crossActorPairStatus: {
+      displayName: 'CrossActorPairStatus';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
-    };
-    deceasedNameRomaji: {
-      displayName: 'DeceasedNameRomaji';
-      multiplicity: false;
-      nullable: false;
       type: 'string';
     };
     egressPermitted: {
@@ -53,23 +59,29 @@ export namespace mintMemorialNft {
       nullable: false;
       type: 'string';
     };
-    memorialTokenUri: {
-      displayName: 'MemorialTokenUri';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
-    mintPairId: {
-      displayName: 'MintPairId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     mintTimestamp: {
       displayName: 'MintTimestamp';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    tokenIdentifier: {
+      displayName: 'TokenIdentifier';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,14 +98,16 @@ export namespace mintMemorialNft {
   };
 
   /**
-   * Initiate the musubi.funeral_ceremony tight mint pair to create a memorial NFT attestation for a deceased individual.
+   * Mint a memorial NFT paired with musubi.funeral_ceremony under the TIGHT memorial NFT mint pair protocol.
    */
   export interface Params {
+    readonly associatedCeremonyId: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly crossDoctrinalEndorsed?: ActionParam.PrimitiveType<'boolean'> | null;
-
-    readonly deceasedNameRomaji: ActionParam.PrimitiveType<'string'>;
+    readonly crossActorPairStatus?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -103,11 +117,13 @@ export namespace mintMemorialNft {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly memorialTokenUri?: ActionParam.PrimitiveType<'string'> | null;
-
-    readonly mintPairId: ActionParam.PrimitiveType<'string'>;
-
     readonly mintTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly tokenIdentifier: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace mintMemorialNft {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Initiate the musubi.funeral_ceremony tight mint pair to create a memorial NFT attestation for a deceased individual.
+     * Mint a memorial NFT paired with musubi.funeral_ceremony under the TIGHT memorial NFT mint pair protocol.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: mintMemorialNft.Params,
@@ -132,29 +148,31 @@ export namespace mintMemorialNft {
 }
 
 /**
- * Initiate the musubi.funeral_ceremony tight mint pair to create a memorial NFT attestation for a deceased individual.
+ * Mint a memorial NFT paired with musubi.funeral_ceremony under the TIGHT memorial NFT mint pair protocol.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} associatedCeremonyId
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"boolean">} [crossDoctrinalEndorsed]
- * @param {ActionParam.PrimitiveType<"string">} deceasedNameRomaji
+ * @param {ActionParam.PrimitiveType<"string">} [crossActorPairStatus]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [memorialTokenUri]
- * @param {ActionParam.PrimitiveType<"string">} mintPairId
  * @param {ActionParam.PrimitiveType<"timestamp">} mintTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} tokenIdentifier
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface mintMemorialNft extends ActionDefinition<mintMemorialNft.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'mintMemorialNft';
-    description: 'Initiate the musubi.funeral_ceremony tight mint pair to create a memorial NFT attestation for a deceased individual.';
+    description: 'Mint a memorial NFT paired with musubi.funeral_ceremony under the TIGHT memorial NFT mint pair protocol.';
     displayName: 'Mint Memorial NFT';
     modifiedEntities: {
       MemorialNftAttestation: {
